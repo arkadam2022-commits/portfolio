@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book an Appointment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .container h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .container label {
+            display: block;
+            margin-bottom: 10px;
+        }
+        .container input, .container textarea, .container select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .container button {
+            width: 100%;
+            padding: 10px;
+            background: #5cb85c;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .container button:hover {
+            background: #4cae4c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Book an Appointment</h1>
+        <form id="appointment-form">
+            <h2>Owner Information</h2>
+            <label for="sender_id">Sender Id:</label>
+            <input type="number" id="sender_id" name="sender_id" readonly>
+
+            <label for="owner-name">Name:</label>
+            <input type="text" id="owner-name" name="owner-name" required>
+            
+            
+
+            <label for="contact-number">Contact Number:</label>
+            <input type="tel" id="contact-number" name="contact-number" required>
+            
+            <label for="email-address">Email Address:</label>
+            <input type="email" id="email-address" name="email-address" required>
+
+            <h2>Pet Information</h2>
+            <label for="pet-name">Animal Name:</label>
+            <input type="text" id="pet-name" name="pet-name" required>
+            
+            <!-- <label for="species">Species:</label>
+            <select id="species" name="species" required>
+                <option value="dog">Dog</option>
+                <option value="cat">Cat</option>
+                <option value="bird">Bird</option>
+                
+            </select> -->
+
+            
+            <label for="breed">Breed:</label>
+            <input type="text" id="breed" name="breed" required>
+
+            <label for="weight">weight(Kg):</label>
+            <input type="number" id="species" name="species" min="1" max="1000" required>
+            
+            <label for="age">Age:</label>
+            <input type="number" id="age" name="age" min="1" max="20" required>
+            
+            <label for="gender">Gender:</label>
+            <select id="gender" name="gender" required>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <!-- Add more options as needed -->
+            </select>
+            
+            <label for="health-concerns">Health Concerns:</label>
+            <textarea id="health-concerns" name="health-concerns" rows="4" required></textarea>
+
+            <h2>Appointment Details</h2>
+            <label for="preferred-date">Preferred Date:</label>
+            <input type="date" id="preferred-date" name="preferred-date" required>
+            
+            <label for="preferred-time">Preferred Time:</label>
+            <input type="text" id="preferred-time" name="preferred-time" required placeholder="HH:MM AM/PM">
+
+            
+            <label for="additional-notes" >Additional Notes:</label>
+            <textarea id="additional-notes" name="additional-notes" rows="4"></textarea>
+
+            <button type="submit">Continue</button>
+        </form>
+    </div>
+    <script>
+            document.getElementById("sender_id").value = getCookie("userid");
+
+            document.getElementById('appointment-form').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent default form submission
+            
+            var age = document.getElementById("age").value;
+            if(age>20){
+                alert("age limit exceeded");
+                return;
+            }
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', 'submit_appointment.php', true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    window.location.href = "http://localhost/project_vaishnavi/payments/";
+                    // alert(xhr.responseText); // Display response from the server
+                    // window.history.back();
+                    
+                }
+            };
+
+            var formData = new FormData(document.getElementById('appointment-form'));
+            var params = new URLSearchParams(formData).toString();
+            
+            xhr.send(params);
+        });
+
+        function getCookie(name) {
+          // Find the value of the cookie using a regular expression
+            var match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+            if (match) {
+                // Return the value of the cookie
+                return match[2];
+            } else {
+                // Return null if the cookie is not found
+                return -1;
+            }
+        }
+        document.getElementById('preferred-time').addEventListener('input', function (e) {
+            const value = e.target.value;
+            const timePattern = /^(1[0-2]|0?[1-9]):([0-5][0-9])\s?(AM|PM)$/i;
+            if (!timePattern.test(value)) {
+                e.target.setCustomValidity("Invalid time format. Please use HH:MM AM/PM.");
+            } else {
+                e.target.setCustomValidity("");
+            }
+        });
+
+        document.getElementById('contact-number').addEventListener('input', function (e) {
+            const value = e.target.value;
+            const mobilePattern = /^[0-9]\d{9}$/;    
+            if (!mobilePattern.test(value)) {
+                e.target.setCustomValidity("Invalid mobile number");
+            } else {
+                e.target.setCustomValidity("");
+            }
+        });
+        
+    </script>
+
+    
+</body>
+</html>

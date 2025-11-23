@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Content Management - Animal Disease Website</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+        .main-content {
+            padding: 20px;
+        }
+        .search-box {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 10px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+    .search-box input[type="text"] {
+        width: 75%;
+        padding: 10px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+    .search-box button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 4px;
+        background-color: #4CAF50;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: background-color 0.3s;
+        margin-left: 10px;
+    }
+
+    .search-box button:hover {
+        background-color: #45a049;
+    }
+
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        table, th, td {
+            border: 1px solid #ddd;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            word-wrap: break-word; /* Ensures long words break and wrap to the next line */
+            word-break: break-word; /* Ensures long words break and wrap to the next line */
+            max-width: 200px; /* Adjust as needed to control the maximum width of the cells */
+        }
+        th {
+            background-color: #f2f2f2;
+            color: #333;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        td button {
+            padding: 5px 10px;
+            margin-right: 5px;
+            border: none;
+            border-radius: 4px;
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        td button:hover {
+            background-color: #45a049;
+        }
+        td button:last-child {
+            background-color: #f44336;
+        }
+        td button:last-child:hover {
+            background-color: #e53935;
+        }
+
+
+        .form-container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-container h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            text-align: center;
+            color: #4CAF50;
+        }
+
+        .form-container label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: block;
+            color: #333;
+        }
+
+        .form-container input[type="text"],
+        .form-container input[type="number"],
+        .form-container textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        .form-container button {
+            padding: 10px 20px;
+            margin-right: 10px;
+            border: none;
+            border-radius: 4px;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .form-container button:hover {
+            background-color: #45a049;
+        }
+
+        .form-container button:last-child {
+            background-color: #f44336;
+        }
+
+        .form-container button:last-child:hover {
+            background-color: #e53935;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Content Management</h1>
+    </div>
+
+    <div class="main-content">
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search for a disease...">
+            <button onclick="searchDisease()">Search</button>
+        </div>
+        <table id="diseaseTable">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+            <!-- Disease data will be populated here -->
+        </table>
+
+        <div class="form-container">
+            <h2>Modify Disease Information</h2>
+            <form id="modifyForm">
+                <label for="diseaseId">Disease ID:</label><br>
+                <input type="number" id="diseaseId" name="diseaseId" required><br><br>
+                <label for="diseaseName">Disease Name:</label><br>
+                <input type="text" id="diseaseName" name="diseaseName"><br><br>
+                <label for="diseaseDesc">Disease Description:</label><br>
+                <textarea id="diseaseDesc" name="diseaseDesc"></textarea><br><br>
+
+                <label for="symptoms">Disease Symptoms:</label><br>
+                <textarea id="symptoms" name="symptoms"></textarea><br><br>
+
+                <label for="medicine">Disease Medicine:</label><br>
+                <textarea id="medicine" name="medicine"></textarea><br><br>
+
+
+                <button type="button" onclick="modifyDisease()">Modify</button>
+                <button type="button" onclick="deleteDisease()">Delete</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function loadDiseases() {
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', 'load_diseases.php', true);
+            xhr.onload = function() {
+                if (xhr.status === 200) {
+                    document.getElementById('diseaseTable').innerHTML = xhr.responseText;
+                }
+            };
+            xhr.send();
+        }
+
+        function searchDisease() {
+            var searchInput = document.getElementById('searchInput').value;
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', 'search_desiase.php?q=' + searchInput, true);
+            xhr.onload = function() {
+                if (xhr.status === 200) {
+                    document.getElementById('diseaseTable').innerHTML = xhr.responseText;
+                }
+            };
+            xhr.send();
+        }
+
+        function modifyDisease() {
+            var diseaseId = document.getElementById('diseaseId').value;
+            var diseaseName = document.getElementById('diseaseName').value;
+            var diseaseDesc = document.getElementById('diseaseDesc').value;
+            var symptoms = document.getElementById('symptoms').value;
+            var medicine = document.getElementById('medicine').value;
+
+            if(diseaseId =="" || diseaseName == "" || diseaseDesc == "" ||symptoms ==""||medicine ==""){
+                alert("all field are required");
+                return;
+            }
+            
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', 'modify_disease.php', true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+            xhr.onload = function() {
+                if (xhr.status === 200) {
+                    alert(xhr.responseText);
+                    loadDiseases();
+                }
+            };
+            xhr.send('id=' + diseaseId + '&name=' + diseaseName + '&description=' + diseaseDesc+ '&symptoms=' + symptoms+ '&medicine=' + medicine);
+        }
+
+        function deleteDisease() {
+            var diseaseId = document.getElementById('diseaseId').value;
+            if(diseaseId == ""){
+                alert("please enter disease id to delete ");
+                return;
+            }
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', 'delete_disease.php', true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+            xhr.onload = function() {
+                if (xhr.status === 200) {
+                    alert(xhr.responseText);
+                    loadDiseases();
+                }
+            };
+            xhr.send('id=' + diseaseId);
+        }
+
+        // function set_value(){
+        //     var id_in = document.getElementById("diseaseId").value;
+        //     alert(id_in);
+
+        // }
+
+        document.addEventListener('DOMContentLoaded', loadDiseases);
+        // document.getElementById("diseaseId").addEventListener('click',set_value());
+    </script>
+
+</body>
+</html>

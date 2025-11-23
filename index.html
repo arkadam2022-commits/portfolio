@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  
+  <title>Animal Disease Website</title>
+  <style>
+    
+    body {        
+   
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .navbar {
+      background-color: #4CAF50;
+      overflow: hidden;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 20px;
+    }
+    .navbar a {
+      float: left;
+      display: block;
+      color: white;
+      text-align: center; 
+      padding: 14px 20px;
+      font-size: 15px;
+      text-decoration: none;
+    }
+    .navbar a:hover {
+      background-color: #ddd;
+      color: black;
+    }
+    
+    .search-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .search-container input[type=text] {
+      padding: 6px;
+      margin-top: 8px;
+      font-size: 17px;
+      border: none;
+    }
+    .search-container button {
+      padding: 6px 10px;
+      margin-top: 8px;
+      margin-right: 16px;
+      border-radius: 20px;
+      background: #fff;
+      font-size: 17px;
+      border: none;
+      cursor: pointer;
+    }
+    .search-container button:hover {
+      background: #ccc;
+    }
+    #content {
+      padding: 20px;
+    }
+    
+    /* serch card style */
+
+
+    
+
+.content {
+    display: block;
+
+    
+}
+
+.product-card {
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    width: 200px;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+    transition: 0.3s;
+    flex: 0 0 auto; /* Prevents cards from shrinking */
+}
+
+.product-card img {
+    max-width: 100%;
+    border-radius: 5px;
+}
+
+.product-card:hover {
+    box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.2);
+}
+
+.product-name {
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.product-price {
+    color: #e91e63;
+    font-size: 16px;
+}
+/* styling for disease card */
+
+.disease_card-container {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .disease_card {
+        background-color: rgba(255, 254, 254, 0.9);
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        width: 280px;
+        height: 300px;
+        overflow-y: auto;
+    }
+
+    .disease_card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .disease_card h3 {
+        margin-top: 0;
+        font-size: 22px;
+        text-align: center;
+        color: #333;
+    }
+
+    .disease_card p {
+        margin: 10px 0;
+        font-size: 16px;
+        color: #555;
+    }
+
+    .disease_card strong {
+        color: #333;
+    }
+
+/* styling for tooltp  */
+
+.tooltip {
+      display: none;
+      position: absolute;
+      bottom: 100px;
+      left: 0;
+      width: 250px;
+      padding: 20px;
+      padding-bottom: 50px;
+      height: fit-content;
+      background-color: #ffffffc2;
+      color: #333;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 1000;
+      text-align: center;
+    }
+    .tooltip i{
+      font-size: 40px;
+      width: 50px;
+      height: 50px;
+      background-color: #fff;
+      padding: 10px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+    }
+    .tooltip .user-name {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 5px 0;
+    }
+    .tooltip .user-email {
+      font-size: 14px;
+      color: #555;
+      margin: 5px 0 15px;
+    }
+    .tooltip button.logout-button {
+      margin-top: 15px;
+      padding: 10px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s ease;
+    }
+    .tooltip button.logout-button:hover {
+      background-color: #45a049;
+    }
+    .tooltipbtns{
+      display: flex;
+      flex-direction:column;
+    }
+
+
+  </style>
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="nav-links">
+      <a href="#home" onclick="loadContent('home.html')">Home</a>
+      <a href="#about" onclick="loadContent('about.html')">About</a>
+      <a href="#diseases" onclick="loadContent('diseases.html')">Diseases</a>
+      <a href="#prevention" onclick="loadContent('prevention.html')">Prevention</a>
+      <a href="#contact" onclick="loadContent('contact.html')">Contact</a>
+      <a href="#feedback" onclick="open_feedback()">Feedback</a>
+      <a href="#login" id="login_btn1" style="visibility: hidden;"  onclick="open_doctor()">Appointment</a>
+
+      
+      
+
+    </div>
+    <div class="search-container">
+      <form name="searchForm" id ="sub_form" action="search.php" onsubmit="fetchResults(event)" method="post">
+        <input type="text" placeholder="Search.." id="text_search" name="query">
+        <button type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </form>
+      <button id="hoverBtn" onclick="showTooltip()"><i class="fa-solid fa-user"></i></button>
+      <a  id="loginbtn" onclick="loadContent('login.html')">Login</a>
+      
+
+    </div>
+  </div>
+  <div id="tooltip" class="tooltip">
+    <!-- <img src="profile-icon.png" alt="Profile Icon" class="profile-icon"> -->
+    <i class="fa-solid fa-user"></i>
+    <p class="user-name" id="tooltip_name">John Doe</p>
+    <p class="user-email" id="tooltip_email">john.doe@example.com</p>
+    <div class="tooltipbtns">
+      <button class="logout-button" onclick="loadContent('uploade_disease.html')">upload disease information</button>
+    
+      
+      <button class="logout-button" onclick="log_out()">Log-Out</button>
+      <button class="logout-button" id="btn_admin" onclick="open_admin()">Admin</button>
+    </div>
+
+  </div>
+
+  <div id="content" class="content">
+    
+  </div>
+
+  <script>
+    var button = document.getElementById("hoverBtn");
+    var tooltip = document.getElementById("tooltip");
+    var info = check_is_login();
+
+    function showTooltip() {
+        var rect = button.getBoundingClientRect();
+        tooltip.style.top = (rect.top + 40) + "px";
+        tooltip.style.left = (rect.left-200) + "px";
+        tooltip.style.display = "block";
+      }
+
+    document.addEventListener('DOMContentLoaded', load());
+    function load(){
+      
+      var url;
+      if (!sessionStorage.getItem('sessionStart')) { 
+        // Clear activeSection from localStorage 
+        url="home.html";
+        // Mark the session as started 
+        sessionStorage.setItem('sessionStart', 'true');
+       }
+       else{
+          url = localStorage.getItem('lastPage') ; 
+
+          if(url=="loading.html"){
+            var text_in = document.getElementById("text_search");
+            text_in.value =localStorage.getItem("searching_for");
+          }
+        
+        
+       }
+             
+      
+      // if (lastPage) { 
+      //   url = lastPage;
+      // }      
+      // else{
+      //   url= "home.htlm";
+      // }
+
+      loadContent(url);
+      tooltip.addEventListener("mouseover", function() {
+        tooltip.style.display = "block";
+      });
+
+      // Hide tooltip when clicking anywhere else on the document
+      document.addEventListener("click", function(event) {
+        if (event.target !== button) {
+          hideTooltip();
+        }
+      });     
+
+      function hideTooltip() {
+        tooltip.style.display = "none";
+      }
+    }
+    function loadContent(url) {
+      const content = document.getElementById('content');
+      
+
+      localStorage.setItem('lastPage', url);
+      fetch(url)
+        .then(response => response.text())
+        .then(data => content.innerHTML = data)
+        .catch(error => console.error('Error loading content:', error));
+    }
+    function validateForm() { 
+      var x = document.forms["searchForm"]["query"].value; 
+      if (x == "") {
+         alert("Please enter a product name ."); 
+         return false;
+      }
+      else return true;
+    }
+
+    function fetchResults(event) {
+            console.log(event);
+            event.preventDefault();
+            if (!validateForm()) return;
+            localStorage.setItem("lastPage","loading.html");
+
+            var query = document.forms["searchForm"]["query"].value;
+
+            localStorage.setItem("searching_for",query);
+
+
+            
+
+            var xhr = new XMLHttpRequest();
+            xhr.open("POST", "search.php", true);
+            xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    document.getElementById("content").innerHTML = xhr.responseText;
+                }
+            };
+            xhr.send("query=" + encodeURIComponent(query));
+        }
+
+        function check_for_login(event) {
+            event.preventDefault();
+            
+            var xhr = new XMLHttpRequest();
+            xhr.open("POST", "login.php", true);
+            xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    
+                    var success = check_is_login();
+                    if(success >=0){
+                      alert("login successfuly");
+                      loadContent("home.html");
+                      location.reload();
+                    }
+                    else{
+                      alert("fail to login ");
+                      loadContent("login.html");
+                    }
+                    
+                }
+            };
+
+            var username = document.getElementById("username").value;
+            var password = document.getElementById("password").value;
+
+            if(! validateUsername(username)){
+              alert("Username must start with a letter and be at least 8 characters long. It can contain letters, numbers, and underscores.");
+              return; 
+            }else if(!validatePassword(password)){
+              alert("invalid password");
+              return;
+    
+            }
+
+            xhr.send("username=" + encodeURIComponent(username) + "&password=" + encodeURIComponent(password));
+        }
+
+        //check for registration
+
+        function check_for_registration(event) {
+            event.preventDefault();
+            var xhr = new XMLHttpRequest();
+            xhr.open("POST", "registration.php", true);
+            xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    if(getCookie("is_register")=='1'){
+                      alert("registration successfuly login with username and password");
+                      document.cookie = "is_register" + '=; expires=Thu, 01 Jan 1970 00:00:00 UTC; ';
+                      loadContent("login.html");
+                    }
+                    else{
+                      alert("registration faild username is already exist or mysql error");
+                    }
+                  
+                }
+            };
+
+            var name = document.getElementById("name").value;
+            var mobile_num = document.getElementById("mobile_num").value;
+            var email = document.getElementById("email").value;
+            var address = document.getElementById("address").value;
+            var username = document.getElementById("username").value;
+            var password = document.getElementById("password").value;
+            var password2 = document.getElementById("password2").value;
+
+            if(! validateUsername(username)){
+              alert("Username must start with a letter and be at least 8 characters long. It can contain letters, numbers, and underscores.");
+              return; 
+            }else if(!validatePassword(password)){
+              alert("Password must be at least 8 characters long, including an uppercase letter, a lowercase letter, a number, and a special character.");
+              return;
+    
+            }
+            else if(! validateMobile(mobile_num)){
+              alert("Invalid mobile number format. Please enter a 10-digit number.");
+              return;
+            }
+            if(!password == password2){
+              alert("password does not match");
+              return;
+            }
+
+            
+
+
+            xhr.send("name=" + encodeURIComponent(name)+ "&mobile_num=" +encodeURIComponent(mobile_num) + "&email=" +encodeURIComponent(email) + "&address=" +encodeURIComponent(address)  + "&username=" +encodeURIComponent(username)+ "&password=" + encodeURIComponent(password));
+        }
+
+        //upload disease
+        function check_for_disease(event) {
+            event.preventDefault();
+            var xhr = new XMLHttpRequest();
+            xhr.open("POST", "upload_disease.php", true);
+            xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    if(getCookie("uploade")=='1'){
+                      alert("uploaded successfuly");
+                      document.cookie = "uploade" + '=; expires=Thu, 01 Jan 1970 00:00:00 UTC; ';
+                      loadContent("uploade_disease.html");
+                    }
+                    else{
+                      alert("fail to upload..!");
+                    }
+                    
+                  
+                }
+            };
+
+            var disease = document.getElementById("disease").value;
+            var symptoms = document.getElementById("symptoms").value;
+            var description = document.getElementById("description").value;
+            var medicine = document.getElementById("medicine").value;
+            var added_by = getCookie("username");
+           
+
+            xhr.send("disease=" + encodeURIComponent(disease)+ "&symptoms=" +encodeURIComponent(symptoms) + "&description=" +encodeURIComponent(description) + "&medicine=" +encodeURIComponent(medicine)+"&added_by="+encodeURIComponent(added_by));
+        }
+
+
+        // check for login id
+
+        function check_is_login(){
+          var uid =getCookie("userid");
+          if(uid >=0){
+            var btn = document.getElementById("loginbtn");
+            btn.style.display="none";
+            var login_btn1 = document.getElementById("login_btn1");
+            login_btn1.style.visibility="visible";
+            
+            set_data();
+            return uid;
+          }
+          else{
+            var btn = document.getElementById("hoverBtn");
+            btn.style.display = "none";
+            
+            return uid;
+          }
+        }
+
+        function getCookie(name) {
+          // Find the value of the cookie using a regular expression
+            var match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+            if (match) {
+                // Return the value of the cookie
+                return match[2];
+            } else {
+                // Return null if the cookie is not found
+                return -1;
+            }
+        }
+
+
+
+        
+
+        //log out
+      function log_out () {
+          document.cookie = "userid" + '=; expires=Thu, 01 Jan 1970 00:00:00 UTC; ';
+          loadContent("login.html");
+          location.reload();
+      }
+
+  // search reload 
+
+  function reload_search(){
+    var query = localStorage.getItem("searching_for");
+    var input_query=document.getElementById("text_search");
+    input_query.value = query;
+  }
+
+  //function to set user info in tooltip
+
+  function set_data(){
+      var name_tool = document.getElementById("tooltip_name");
+      var email_tool = document.getElementById("tooltip_email");
+
+      var user_name= getCookie("name");
+      
+      name_tool.innerHTML=user_name.replace("%20"," ");
+      var email_str = getCookie("email");
+      
+      email_tool.innerHTML=email_str.replace("%40","@");
+
+      if(getCookie("username")== "anushka" ||getCookie("username")== "Anushka" ||getCookie("username")== "vaishnavi" ||getCookie("username")== "Vaishnavi"||getCookie("username")== "kunal1234"){
+        var btn_admin = document.getElementById("btn_admin");
+        btn_admin.style.visibility = "visible";
+        
+      }
+      
+  }
+
+  function open_admin(){
+    window.location.href="admin.html";
+  }
+  function open_feedback(){
+    window.location.href="feedback.html";
+  }
+      
+  function open_doctor(){
+    window.location.href = "doctors.html"
+  }
+
+
+  // validation check functions 
+  function validatePassword(value) { 
+        const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
+        return passwordPattern.test(value);
+    }
+
+    function validateMobile(value) { 
+      const mobilePattern = /^[0-9]\d{9}$/; 
+      return mobilePattern.test(value);
+     }
+
+     function validateUsername(value) { 
+      const usernamePattern = /^[a-zA-Z][a-zA-Z0-9_]{6,}$/;
+      return usernamePattern.test(value);
+    }
+  </script>
+
+</body>
+</html>

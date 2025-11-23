@@ -1,0 +1,36 @@
+<!-- login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style2.css">
+    <title>Login</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Login</h2>
+        <form id="login_and_registration" action="login.php"  onsubmit="check_for_login(event)" method="post">
+            <label for="username">Username:</label>
+            <input  type="text" id="username" name="username" required>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+            <button type="submit">Login</button>
+        </form>
+        <p>Don't have an account? <a onclick="loadContent('registration.html')">Sign up here</a></p>
+    </div>
+    
+    
+</body>
+<script>
+    document.getElementById('password').addEventListener('input', function (e) {
+        const value = e.target.value;
+        const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
+        if (!passwordPattern.test(value)) {
+            e.target.setCustomValidity("Password must be at least 8 characters long, including an uppercase letter, a lowercase letter, a number, and a special character.");
+        } else {
+            e.target.setCustomValidity("");
+        }
+    });
+</script>
+</html>

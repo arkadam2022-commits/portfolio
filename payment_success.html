@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Successful</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f8f8f8;
+    }
+
+    .success-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      width: 100%;
+    }
+
+    .success-box {
+      text-align: center;
+      background-color: #fff;
+      padding: 20px 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .success-icon {
+      margin-bottom: 15px;
+    }
+
+    h1 {
+      color: #4caf50;
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      font-size: 1rem;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 1rem;
+      color: #fff;
+      background-color: #4caf50;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+  </style>
+</head>
+<body>
+  <div class="success-container">
+    <div class="success-box">
+      <div class="success-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="green" viewBox="0 0 16 16">
+          <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM6.354 10.354l4.792-4.793-.708-.707L6.354 9.293 4.354 7.293l-.708.707 2.708 2.708z"/>
+        </svg>
+      </div>
+      <h1>Payment Successful!</h1>
+      <p>Thank you for your payment. Your transaction was successful, <br>
+        your appointment details send successfully!
+      </p>
+      <button id="homeButton">Back to Home</button>
+    </div>
+  </div>
+  <script>
+    document.getElementById("homeButton").addEventListener("click", () => {
+      window.location.href = "index.html"; // Redirect to the home page
+    });
+  </script>
+</body>
+</html>

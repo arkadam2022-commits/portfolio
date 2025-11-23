@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback - Animal Disease Website</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        .header {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 0;
+            text-align: center;
+        }
+        .feedback-container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .feedback-container h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            text-align: center;
+            color: #4CAF50;
+        }
+        .feedback-container label {
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: block;
+            color: #333;
+        }
+        .feedback-container input[type="text"],
+        .feedback-container input[type="email"],
+        .feedback-container textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .feedback-container button {
+            padding: 10px 20px;
+            margin-right: 10px;
+            border: none;
+            border-radius: 4px;
+            background-color: #4CAF50;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .feedback-container button:hover {
+            background-color: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Feedback</h1>
+    </div>
+
+    <div class="feedback-container">
+        <h2>We value your feedback</h2>
+        <form id="feedbackForm" method="POST" onsubmit="sendFeedback(); return false" action="submit_feedback.php">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="comments">Comments:</label>
+            <textarea id="comments" name="comments" rows="5" required></textarea>
+
+            <button type="submit">Submit Feedback</button>
+        </form>
+    </div>
+
+    <script>
+        function sendFeedback() {
+            var name = document.getElementById('name').value;
+            var email = document.getElementById('email').value;
+            var comments = document.getElementById('comments').value;
+
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', 'submit_feedback.php', true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+
+            xhr.onload = function() {
+                if (xhr.status === 200) {
+                    alert('Thank you for your feedback!');
+                    // Clear the form
+                    document.getElementById('feedbackForm').reset();
+                    window.location.href ="index.html";
+                } else {
+                    alert('An error occurred while submitting your feedback. Please try again.');
+                }
+            };
+
+            xhr.onerror = function() {
+                alert('Request error. Please check your network connection and try again.');
+            };
+
+            var data = 'name=' + encodeURIComponent(name) + '&email=' + encodeURIComponent(email) + '&comments=' + encodeURIComponent(comments);
+            xhr.send(data);
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animal Disease Website - Home</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+  <header id="header">
+    <h1>Welcome to the Animal Disease Website</h1>
+    <p>Your trusted source for information on animal diseases and prevention</p>
+  </header>
+
+  <div class="navbar">
+    <div class="nav-links">
+      <a class="active" href="#home" onclick="loadContent(home.html)">Home</a>
+      <a href="#about" onclick="loadContent(about.php)">About</a>
+      <a href="#diseases" onclick="scrollAndHideHeader()">Diseases</a>
+      <a href="#prevention" onclick="scrollAndHideHeader()">Prevention</a>
+      <a href="#contact" onclick="scrollAndHideHeader()">Contact</a>
+    </div>
+    <div class="search-container">
+      <form action="/search">
+        <input type="text" placeholder="Search.." name="search">
+        <button type="submit">Search</button>
+      </form>
+    </div>
+  </div>
+
+  <main id="content">
+    <div class="card">
+      <h2>Welcome to the Animal Disease Website</h2>
+      <p>Here you'll find valuable information about various animal diseases, prevention tips, and more.</p>
+    </div>
+    <div class="card">
+      <h2>About Our Mission</h2>
+      <p>Our mission is to provide comprehensive and up-to-date information on animal diseases, promote prevention strategies, and support animal health through education and research.</p>
+    </div>
+    <div class="card">
+      <h2>Get Started</h2>
+      <ul>
+        <li><a href="#diseases" onclick="scrollAndHideHeader()">Learn about common animal diseases</a></li>
+        <li><a href="#prevention" onclick="scrollAndHideHeader()">Explore prevention tips</a></li>
+        <li><a href="#contact" onclick="scrollAndHideHeader()">Contact our experts</a></li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Animal Disease Website. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      loadContent('home.html'); // Load home content by default
+    });
+
+    function loadContent(url) {
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+      setTimeout(hideHeader, 600); // Adjust delay to match smooth scroll duration
+      const content = document.getElementById('content');
+      fetch(url)
+        .then(response => response.text())
+        .then(data => content.innerHTML = data)
+        .catch(error => console.error('Error loading content:', error));
+    }
+
+    function hideHeader() {
+      
+    }
+
+    function scrollAndHideHeader() {
+      
+    }
+  </script>
+
+</body>
+</html>

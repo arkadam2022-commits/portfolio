@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="upload_style.css">
+    <title>Disease Form</title>
+</head>
+<body>
+    <div class="container_upload">
+        <h2>Disease Information</h2>
+        <form class="disease_form" id="disease_form" action="upload_disease.php" onsubmit="check_for_disease(event)"  method="post">
+            <label for="disease">Disease:</label>
+            <input type="text" id="disease" name="disease" required>
+
+            <label for="symptoms">Symptoms:</label>
+            <textarea id="symptoms" name="symptoms" rows="4" required></textarea>
+
+            <label for="description">Description:</label>
+            <textarea id="description" name="description" rows="4" required></textarea>
+
+            <label for="medicine">Medicine:</label>
+            <textarea id="medicine" name="medicine" rows="4" required></textarea>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Multicolor Loading Animation</title>
+    <style>
+        body {
+            background-image: url('animal3.jpg');
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .main_contanor{
+            background-color: rgba(255, 255, 255, 0.5); /* Add transparency to the block's background */
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            max-width: 600px;
+            margin: auto;
+            margin-top: 100px;
+        }
+
+        .spinner {
+            margin: 100px auto;
+            width: 40px;
+            height: 40px;
+            border: 8px solid transparent; /* Transparent border */
+            border-radius: 50%;
+            border-top: 4px solid red; /* Red top border */
+            border-right: 4px solid blue; /* Blue right border */
+            border-bottom: 4px solid yellow; /* Yellow bottom border */
+            border-left: 4px solid green; /* Green left border */
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="main_contanor">
+        <div class="spinner">
+        </div> 
+        <div class="text_notify">
+            <h1>click on search button to search</h1>
+    
+        </div>
+    </div>
+    
+    
+    
+</body>
+</html>

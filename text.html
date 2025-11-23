@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Event Example</title>
+</head>
+<body>
+
+    <label for="myInput">Type something:</label>
+    <input type="text" id="myInput">
+
+    <script>
+        document.getElementById('myInput').addEventListener('input', function(event) {
+            alert('Input event: ',document.getElementById("myInput").value);
+        });
+    </script>
+
+</body>
+</html>
+<label for="preferred-time">Preferred Time:</label>
+<input type="text" id="preferred-time" name="preferred-time" required placeholder="HH:MM AM/PM">
+
+<script>
+document.getElementById('preferred-time').addEventListener('input', function (e) {
+    const value = e.target.value;
+    const timePattern = /^(1[0-2]|0?[1-9]):([0-5][0-9])\s?(AM|PM)$/i;
+    if (!timePattern.test(value)) {
+        e.target.setCustomValidity("Invalid time format. Please use HH:MM AM/PM.");
+    } else {
+        e.target.setCustomValidity("");
+    }
+});
+</script>
+<label for="password">Password:</label>
+<input type="password" id="password" name="password" required placeholder="Enter your password">
+
+<script>
+document.getElementById('password').addEventListener('input', function (e) {
+    const value = e.target.value;
+    const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
+    if (!passwordPattern.test(value)) {
+        e.target.setCustomValidity("Password must be at least 8 characters long, including an uppercase letter, a lowercase letter, a number, and a special character.");
+    } else {
+        e.target.setCustomValidity("");
+    }
+});
+</script>
+<label for="password">Password:</label>
+<input type="password" id="password" name="password" required placeholder="Enter your password">
+
+<script>
+document.getElementById('password').addEventListener('input', function (e) {
+    const value = e.target.value;
+    const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
+    if (!passwordPattern.test(value)) {
+        e.target.setCustomValidity("Password must be at least 8 characters long, including an uppercase letter, a lowercase letter, a number, and a special character.");
+    } else {
+        e.target.setCustomValidity("");
+    }
+});
+</script>
+
+<label for="password">Password:</label>
+<input type="password" id="password" name="password" required placeholder="Enter your password">
+
+<script>
+document.getElementById('password').addEventListener('input', function (e) {
+    const value = e.target.value;
+    const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
+    if (!passwordPattern.test(value)) {
+        e.target.setCustomValidity("Password must be at least 8 characters long, including an uppercase letter, a lowercase letter, a number, and a special character.");
+    } else {
+        e.target.setCustomValidity("");
+    }
+});
+</script>
+
+<label for="mobile">Mobile Number:</label>
+<input type="text" id="mobile" name="mobile" required placeholder="1234567890">
+
+<script>
+document.getElementById('mobile').addEventListener('input', function (e) {
+    const value = e.target.value;
+    const mobilePattern = /^[6-9]\d{9}$/;
+    if (!mobilePattern.test(value)) {
+        e.target.setCustomValidity("Invalid mobile number format. Please enter a 10-digit number.");
+    } else {
+        e.target.setCustomValidity("");
+    }
+});
+</script>
+

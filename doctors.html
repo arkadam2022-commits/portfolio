@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Panel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .doctor-info {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .doctor-list {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+        .doctor {
+            text-align: center;
+        }
+        .doctor img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+        .doctor h2 {
+            margin: 10px 0 5px;
+        }
+        .book-appointment {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            padding: 10px;
+            background: #5cb85c;
+            color: #fff;
+            text-align: center;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+        .book-appointment:hover {
+            background: #4cae4c;
+        }
+        /* .my-appointments {
+            padding: 0px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        } */
+        .status {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        table {
+            padding: auto;
+            margin-right: 20px;
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Our Doctors</h1>
+        <div class="doctor-list">
+            <div class="doctor">
+                <img src="new_dr1.jpeg" alt="Dr. Amar Kumar">
+                <h2>Dr. Amar Kumar</h2>
+                <p>MBBS, MD (Veterinary Medicine)</p>
+            </div>
+
+            <div class="doctor">
+                <img src="new_dr2.jpeg" alt="Dr. Pravin Kenjale">
+                <h2>Dr. Pravin Kenjale</h2>
+                <p>DVM (Doctor of Veterinary Medicine)</p>
+            </div>
+
+            <div class="doctor">
+                <img src="new_dr3.jpeg" alt="Dr. Anita Chaudhari">
+                <h2>Dr. Anita Chaudhari</h2>
+                <p>BVSc (Bachelor of Veterinary Science)</p>
+            </div>
+
+            <div class="doctor">
+                <img src="new_dr4.jpeg" alt="Dr. Apekshya Kadam">
+                <h2>Dr. Apekshya Kadam</h2>
+                <p>PhD (Veterinary Pathology)</p>
+            </div>
+        </div>
+
+        <a href="appointment.html" class="book-appointment">Book Appointment</a>
+
+        <div class="my-appointments">
+            <h1>My Appointments</h1>
+            <!-- Placeholder for user's appointments -->
+            <p id="status">You currently have no appointments.</p>
+            <table>
+                <thead id = "table-head">
+                   
+                </thead>
+                <tbody id="appointment-table">
+                    <!-- Appointments will be dynamically added here -->
+                </tbody>
+            </table>
+            <p id="appointment-containt"></p>
+        </div>
+
+        
+    </div>
+
+    <script>
+        window.addEventListener('load', (event) => {
+            checkAppointmentStatus(getCookie("userid"));
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                window.location.reload();
+            }
+        });
+
+
+
+        
+        function checkAppointmentStatus(appointmentId) {
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', 'check_appointment_status.php', true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    var status = document.getElementById('status');
+                    var status_txt = " ";
+                    if(xhr.responseText == "true"){
+                        status_txt = "Your appointments as follows";
+                        loadAppointments(appointmentId);
+
+                    }
+                    else{
+                        status_txt = "you have no appointments";
+                    }
+                    status.textContent = 'Appointment status: ' + status_txt;
+                }
+            };
+
+            xhr.send('appointmentId=' + appointmentId);
+        }
+        function getCookie(name) {
+          // Find the value of the cookie using a regular expression
+            var match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+            if (match) {
+                // Return the value of the cookie
+                return match[2];
+            } else {
+                // Return null if the cookie is not found
+                return -1;
+            }
+        }
+
+        function loadAppointments(senderid) {
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', 'load_appointments_user.php', true); 
+        xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded'); 
+        xhr.onreadystatechange = function() { 
+            if (xhr.readyState == 4 && xhr.status == 200) {
+                var appointments = JSON.parse(xhr.responseText);
+                var tableBody = document.getElementById('appointment-table');
+                var tableHead = document.getElementById('table-head');
+                tableHead.innerHTML =` <tr>
+                        <th>ID</th>
+                        <th>Owner Name</th>
+                        <th>Contact Number</th>
+                        <th>Email Address</th>
+                        <th>Pet Name</th>
+                        <th>Weight</th>
+                        <th>Breed</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Health Concerns</th>
+                        <th>Preferred Date</th>
+                        <th>Preferred Time</th>
+                        <th>Additional Notes</th>
+                        <th>Approval Status</th>
+                    </tr>`;
+                tableBody.innerHTML = '';
+                appointments.forEach(function(appointment) {
+                    var row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${appointment.id}</td>
+                        <td>${appointment.owner_name}</td>
+                        <td>${appointment.contact_number}</td>
+                        <td>${appointment.email_address}</td>
+                        <td>${appointment.pet_name}</td>
+                        <td>${appointment.species}</td>
+                        <td>${appointment.breed}</td>
+                        <td>${appointment.age}</td>
+                        <td>${appointment.gender}</td>
+                        <td>${appointment.health_concerns}</td>
+                        <td>${appointment.preferred_date}</td>
+                        <td>${appointment.preferred_time}</td>
+                        <td>${appointment.additional_notes}</td>
+                        <td>${appointment.approve_status}</td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+
+            }
+            document.getElementById("appointment-containt").innerHTML ="if appointment status is approved you can visite our nearest hospotal for more informantion contact our customer care (+91 7666406025)"
+        };
+        xhr.send('senderid=' + encodeURIComponent(senderid)); 
+    }
+
+        
+
+    </script>
+</body>
+</html>

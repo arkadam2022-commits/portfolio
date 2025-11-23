@@ -1,0 +1,29 @@
+<!-- login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Login</title>
+</head>
+<body>
+    <link rel="stylesheet" href="style2.css">
+    <div class="container">
+        <h4>Login status</h4>
+        <form class="login_status">
+            <H1>Login successfuly</H1>
+            <button onclick="proceed()" >click hear to proceed</button>
+        </form>
+    </div>
+    
+    <script>
+        function proceed(){
+            localStorage.setItem("lastPage","home.htlm");
+            alert(localStorage.getItem("lastPage") + "nono");
+            window.location.href = "http://localhost/project2.00/";
+            location.reload();
+        }
+    </script>
+</body>
+</html>

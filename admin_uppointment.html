@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Appointment Panel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+            width: fit-content;
+        }
+        .container {
+            
+            margin: auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+        table, th, td {
+            border: 1px solid #ccc;
+        }
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+        .approve-form {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .approve-form input {
+            padding: 10px;
+            margin-right: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .approve-form button {
+            padding: 10px;
+            margin: 10px;
+            background: #5cb85c;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .approve-form button:hover {
+            background: #4cae4c;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Admin Appointment Panel</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Owner Name</th>
+                    <th>Contact Number</th>
+                    <th>Email Address</th>
+                    <th>Pet Name</th>
+                    <th>Weight</th>
+                    <th>Breed</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Health Concerns</th>
+                    <th>Preferred Date</th>
+                    <th>Preferred Time</th>
+                    <th>Additional Notes</th>
+                    <th>Approval Status</th>
+                </tr>
+            </thead>
+            <tbody id="appointment-table">
+                <!-- Appointments will be dynamically added here -->
+            </tbody>
+        </table>
+
+        <div class="approve-form">
+            <input type="number" id="appointment-id" placeholder="Appointment ID">
+            <button onclick="approveAppointment()">Approve Appointment</button>
+            <button onclick="deleteAppointment()">Delete Appointment</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAppointments();
+        });
+
+        function loadAppointments() {
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', 'load_appointments.php', true);
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    var appointments = JSON.parse(xhr.responseText);
+                    var tableBody = document.getElementById('appointment-table');
+                    tableBody.innerHTML = '';
+                    appointments.forEach(function(appointment) {
+                        var row = document.createElement('tr');
+                        row.innerHTML = `
+                            <td>${appointment.id}</td>
+                            <td>${appointment.owner_name}</td>
+                            <td>${appointment.contact_number}</td>
+                            <td>${appointment.email_address}</td>
+                            <td>${appointment.pet_name}</td>
+                            <td>${appointment.species}</td>
+                            <td>${appointment.breed}</td>
+                            <td>${appointment.age}</td>
+                            <td>${appointment.gender}</td>
+                            <td>${appointment.health_concerns}</td>
+                            <td>${appointment.preferred_date}</td>
+                            <td>${appointment.preferred_time}</td>
+                            <td>${appointment.additional_notes}</td>
+                            <td>${appointment.approve_status}</td>
+                        `;
+                        tableBody.appendChild(row);
+                    });
+                }
+            };
+            xhr.send();
+        }
+
+        function approveAppointment() {
+            var appointmentId = document.getElementById('appointment-id').value;
+            if(appointmentId ==""){
+                alert("please enter appointment id");
+                return;
+            }
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', 'approve_appointment.php', true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    alert(xhr.responseText);
+                    loadAppointments();
+                }
+            };
+
+            xhr.send('appointmentId=' + appointmentId);
+        }
+        function deleteAppointment() {
+            var appointmentId = document.getElementById('appointment-id').value;
+            if(appointmentId ==""){
+                alert("please enter appointment id");
+                return;
+            }
+            var xhr = new XMLHttpRequest();
+            xhr.open('POST', 'delete_appointment.php', true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState == 4 && xhr.status == 200) {
+                    alert(xhr.responseText);
+                    loadAppointments();
+                }
+            };
+
+            xhr.send('appointmentId=' + appointmentId);
+        }
+    </script>
+</body>
+</html>
